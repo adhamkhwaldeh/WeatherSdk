@@ -34,7 +34,7 @@ class App : Application() {
     }
 
     private fun configureLeakCanary() {
-        if (!BuildConfig.DEBUG || LeakCanary.isInAnalyzerProcess(this)) {
+        if (!BuildConfig.DEBUG) {
             return
         }
         LeakCanary.config = LeakCanary.config.copy(dumpHeap = true)

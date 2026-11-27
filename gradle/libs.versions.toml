@@ -58,6 +58,7 @@ activityCompose = "1.12.3"
 composeBom = "2026.01.01"
 playServicesMaps = "20.0.0"
 navigationRuntimeAndroid = "2.9.7"
+recyclerview = "1.4.0"
 retrofitVersion = "3.0.0"
 roomRuntime = "2.8.4"
 androidx-work = "2.9.1"
@@ -94,6 +95,7 @@ androidx-compose-ui-ui = { module = "androidx.compose.ui:ui" }
 androidx-compose-ui-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
 androidx-compose-ui-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "androidxUiTestJunit4" }
 androidx-compose-ui-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junitBom" }
 junit-vintage-engine = { module = "org.junit.vintage:junit-vintage-engine" }
 jupiter-junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }

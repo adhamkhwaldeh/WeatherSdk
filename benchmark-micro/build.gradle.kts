@@ -18,6 +18,6 @@ android {
 }
 
 dependencies {
-    androidTestImplementation(libs.androidx.benchmark.junit4)
-    androidTestImplementation(libs.androidx.junit)
+    implementation(libs.androidx.benchmark.junit4)
+    implementation(libs.androidx.junit)
 }

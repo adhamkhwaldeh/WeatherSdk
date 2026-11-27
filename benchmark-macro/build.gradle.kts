@@ -26,7 +26,7 @@ android {
 }
 
 dependencies {
-    androidTestImplementation(libs.androidx.benchmark.macro)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.uiautomator)
+    implementation(libs.androidx.benchmark.macro)
+    implementation(libs.androidx.junit)
+    implementation(libs.androidx.uiautomator)
 }
