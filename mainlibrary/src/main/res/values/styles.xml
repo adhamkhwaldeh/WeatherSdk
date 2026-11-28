@@ -16,7 +16,7 @@
     </style>
 
     <style name="AppTheme.Preference" parent="AppTheme">
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
+<!--        <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>-->
     </style>
 
 

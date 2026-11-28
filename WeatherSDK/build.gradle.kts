@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.dokka)
     id("kotlin-kapt")
+    id("maven-publish")
 }
 
 android {
@@ -15,6 +16,12 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
     }
 
     testOptions {
@@ -173,6 +180,18 @@ dependencies {
     api(project(":CommonSDK"))
 }
 
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+                groupId = "com.adham.weatherSdk"
+                artifactId = "weatherSdk"
+                version = "1.0.0"
+            }
+        }
+    }
+}
 subprojects {
     apply(plugin = "org.jetbrains.dokka")
 }
