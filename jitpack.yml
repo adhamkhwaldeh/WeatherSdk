@@ -1,4 +1,4 @@
 jdk:
   - openjdk17
 install:
-  - ./gradlew :mainlibrary:assembleRelease :mainlibrary:publishToMavenLocal :CommonLibrary:assembleRelease :CommonLibrary:publishToMavenLocal :CommonSDK:assembleRelease :CommonSDK:publishToMavenLocal :WeatherSDK:assembleRelease :WeatherSDK:publishToMavenLocal
+  - ./gradlew :mainlibrary:assembleRelease :mainlibrary:publishToMavenLocal :billing-ads:assembleRelease :billing-ads:publishToMavenLocal :CommonLibrary:assembleRelease :CommonLibrary:publishToMavenLocal :CommonSDK:assembleRelease :CommonSDK:publishToMavenLocal :WeatherSDK:assembleRelease :WeatherSDK:publishToMavenLocal

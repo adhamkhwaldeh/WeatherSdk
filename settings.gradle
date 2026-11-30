@@ -21,6 +21,7 @@ include ':WeatherSDK'
 include ':CommonLibrary'
 include ':CommonSDK'
 include ':mainlibrary'
+include ':billing-ads'
 
 include ':benchmark-macro'
 include ':benchmark-micro'

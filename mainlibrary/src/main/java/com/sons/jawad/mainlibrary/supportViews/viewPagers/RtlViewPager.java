@@ -79,7 +79,7 @@ public class RtlViewPager extends ViewPager {
         return adapter == null ? null : adapter.getDelegate();
     }
 
-    private boolean isRtl() {
+    protected boolean isRtl() {
         return mLayoutDirection == ViewCompat.LAYOUT_DIRECTION_RTL;
     }
 

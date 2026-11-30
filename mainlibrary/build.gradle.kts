@@ -1,5 +1,3 @@
-import shadow.bundletool.com.android.AndroidXConstants
-
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
