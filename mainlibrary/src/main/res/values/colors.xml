@@ -7,10 +7,75 @@
     <color name="colorAccent">#4CAF50</color>
     <color name="colorAlphaPrimary">#4400FF00</color>
 
-    <color name="white">#FFFFFFFF</color>
-    <color name="transparent">@android:color/transparent</color>
-
     <color name="si_default_text_color">#FF0000</color>
     <color name="si_default_text_color_selected">#FF00FF</color>
     <color name="si_default_indicator_bg">#ee9999</color>
+	
+	<color name="roundedimagepaint">#BAB399</color>
+
+    <!--main Style-->
+    <!--<color name="colorPrimaryDark">#004d40</color>-->
+    <!--<color name="colorPrimary">#4CAF50</color>-->
+    <!--<color name="colorAccent">#8bc34a</color>-->
+    <color name="colorPodPrimary">#4400FF00</color>
+    <!--main Style-->
+
+    <!--blue style started-->
+    <color name="colorBluePrimaryDark">#213755</color>
+    <color name="colorBluePrimary">#FF2A456B</color>
+    <color name="colorBlueAccent">#ff3f51b5</color>
+    <color name="colorBlueAlphaPrimary">#442A456B</color>
+    <!--blue style ended-->
+
+
+    <!--brown style started-->
+    <color name="colorBrownAccent">#ff424242</color>
+    <color name="colorBrownPrimary">#ff1c1c1c</color>
+    <color name="colorBrownPrimaryDark">#ff000000</color>
+    <color name="colorBrownAlphaPrimary">#ff607d8b</color>
+    <!--brown style ended-->
+
+    <!-- red style Started-->
+    <color name="colorRedPrimary">#ffd32f2f</color>
+    <color name="colorRedPrimaryDark">#ffe91e63</color>
+    <color name="colorRedAccent">#ff9c27b0</color>
+    <color name="colorRedAlphaPrimary">#ff5e35b1</color>
+    <!--red style ended-->
+
+    <!--light blue started-->
+    <color name="colorLightBluePrimary">#ff1976d2</color>
+    <color name="colorLightBluePrimaryDark">#ff5e35b1</color>
+    <color name="colorLightBlueAccent">#ff03a9f4</color>
+    <color name="colorLightBlueAlphaPrimary">#ff00bcd4</color>
+    <!--light blue ended-->
+
+    <!--green style started-->
+    <color name="colorGreenPrimary">#ff43a047</color>
+    <color name="colorGreenPrimaryDark">#ff009688</color>
+    <color name="colorGreenAccent">#ff7cb342</color>
+    <color name="colorGreenAlphaPrimary">#ffc0ca33</color>
+    <!--green style ended-->
+
+
+    <!--orange style started-->
+    <color name="colorOrangeAlphaPrimary">#fffbc02d</color>
+    <color name="colorOrangeAccent">#ffffb300</color>
+    <color name="colorOrangePrimary">#fffb8c00</color>
+    <color name="colorOrangePrimaryDark">#fff4511e</color>
+    <!--orange style ended-->
+
+    <!--<color name="colorPrimary">#3F51B5</color>-->
+    <!--<color name="colorPrimaryDark">#303F9F</color>-->
+    <!--<color name="colorAccent">#FF4081</color>-->
+
+    <color name="colorDark">@android:color/black</color>
+    <color name="colorAlphaDark">#66000000</color>
+    <color name="colorAlphaDarkDouble">#99000000</color>
+    <color name="colorwhite">@android:color/white</color>
+    <color name="darkgray">@android:color/darker_gray</color>
+    <color name="transparent">@android:color/transparent</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="colorGradientStart">#666666</color>
+    <color name="colorGradientEnd">#444444</color>
 </resources>

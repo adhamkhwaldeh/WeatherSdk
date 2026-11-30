@@ -21,4 +21,8 @@
     <dimen name="si_default_radius_max">24dp</dimen>
     <dimen name="si_default_radius_min">8dp</dimen>
 
+    <dimen name="progressWidth">56dp</dimen>
+    <dimen name="progressHeight">56dp</dimen>
+
+
 </resources>

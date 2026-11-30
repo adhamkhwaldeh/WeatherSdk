@@ -7,6 +7,7 @@ archunit = "1.4.1"
 archunitJunit5 = "1.4.1"
 benchmarkJunit4 = "1.4.1"
 benchmarkMacro = "1.4.1"
+cardview = "1.0.0"
 coreTestingVersion = "2.2.0"
 coreVersion = "1.7.0"
 datastore = "1.2.0"
@@ -80,6 +81,7 @@ android-documentation-plugin = { module = "org.jetbrains.dokka:android-documenta
 androidx-adaptive-navigation = { module = "androidx.compose.material3.adaptive:adaptive-navigation", version.ref = "adaptiveNavigation" }
 androidx-benchmark-junit4 = { module = "androidx.benchmark:benchmark-junit4", version.ref = "benchmarkJunit4" }
 androidx-benchmark-macro = { module = "androidx.benchmark:benchmark-macro", version.ref = "benchmarkMacro" }
+androidx-cardview = { module = "androidx.cardview:cardview", version.ref = "cardview" }
 androidx-compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "foundation" }
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }

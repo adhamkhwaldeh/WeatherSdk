@@ -1,3 +1,5 @@
+import shadow.bundletool.com.android.AndroidXConstants
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
@@ -60,6 +62,12 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.recyclerview)
+//    implementation "androidx.legacy:legacy-support-v4:${LEGACY_SUPPORT_VERSION}"
+    implementation(libs.androidx.cardview)
+//    implementation("androidx.percentlayout:percentlayout:$PERCENTLAYOUT_VERSION")
+
+//    implementation "org.jetbrains.kotlin:kotlin-stdlib:${kotlin_version}"
+//    implementation "org.jetbrains.kotlin:kotlin-reflect:${kotlin_version}"
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

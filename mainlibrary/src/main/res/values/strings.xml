@@ -1,3 +1,56 @@
 <resources>
     <string name="app_name">MainLibrary</string>
+    <string name="mdl_back">Back</string>
+    <string name="mdl_search">Search</string>
+    <string name="English">English</string>
+    <string name="EnglishCode">en</string>
+
+    <string name="Arabic">Arabic</string>
+    <string name="Albanian">Albanian</string>
+    <string name="Armenian">Armenian</string>
+    <string name="Azerbaijan">Azerbaijan</string>
+    <string name="Belarusian">Belarusian</string>
+    <string name="Bosnian">Bosnian</string>
+    <string name="BrazilianPortuguese">Brazilian Portuguese</string>
+    <string name="Bulgarian">Bulgarian</string>
+    <string name="Chinese">Chinese</string>
+    <string name="Croatian">Croatian</string>
+    <string name="Czech">Czech</string>
+    <string name="Danish">Danish</string>
+    <string name="Dutch">Dutch</string>
+    <string name="Estonian">Estonian </string>
+    <string name="Faroese">Faroese</string>
+    <string name="Finnish">Finnish</string>
+    <string name="French">French</string>
+    <string name="Georgian">Georgian</string>
+    <string name="German">German</string>
+    <string name="Greek">Greek</string>
+    <string name="Hungarian">Hungarian</string>
+    <string name="Icelandic">Icelandic</string>
+    <string name="Indonesian">Indonesian</string>
+    <string name="Italian">Italian</string>
+    <string name="Japanese">Japanese</string>
+    <string name="Kazakh">Kazakh</string>
+    <string name="Korean">Korean</string>
+    <string name="Latvian">Latvian</string>
+    <string name="Lithuanian">Lithuanian</string>
+    <string name="Macedonian">Macedonian</string>
+    <string name="Malay">Malay</string>
+    <string name="Montenegrin">Montenegrin</string>
+    <string name="Norwegian">Norwegian</string>
+    <string name="Polish">Polish</string>
+    <string name="Portuguese">Portuguese</string>
+    <string name="Romanian">Romanian</string>
+    <string name="Russian">Russian</string>
+    <string name="Serbian">Serbian</string>
+    <string name="Slovak">Slovak</string>
+    <string name="Slovenian">Slovenian</string>
+    <string name="Spanish">Spanish</string>
+    <string name="Swahili">Swahili</string>
+    <string name="Swedish">Swedish</string>
+    <string name="Thai">Thai</string>
+    <string name="Turkish">Turkish</string>
+    <string name="Ukrainian">Ukrainian</string>
+    <string name="Vietnamese">Vietnamese</string>
+
 </resources>
