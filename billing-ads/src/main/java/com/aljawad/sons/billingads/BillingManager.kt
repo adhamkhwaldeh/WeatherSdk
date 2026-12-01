@@ -3,15 +3,33 @@ package com.aljawad.sons.billingads
 import android.app.Activity
 import android.content.Context
 import android.util.Log
-import com.android.billingclient.api.*
-import kotlinx.coroutines.*
+import com.android.billingclient.api.AcknowledgePurchaseParams
+import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.BillingClientStateListener
+import com.android.billingclient.api.BillingFlowParams
+import com.android.billingclient.api.BillingResult
+import com.android.billingclient.api.PendingPurchasesParams
+import com.android.billingclient.api.Purchase
+import com.android.billingclient.api.PurchasesUpdatedListener
+import com.android.billingclient.api.QueryProductDetailsParams
+import com.android.billingclient.api.QueryPurchasesParams
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
-class BillingManager(private val context: Context, private val onPurchaseUpdated: (Boolean) -> Unit) : PurchasesUpdatedListener {
-
-    private val billingClient: BillingClient = BillingClient.newBuilder(context)
-        .setListener(this)
-        .enablePendingPurchases(PendingPurchasesParams.newBuilder().enablePrepaidPlans().build())
-        .build()
+class BillingManager(
+    private val context: Context,
+    private val onPurchaseUpdated: (Boolean) -> Unit,
+) : PurchasesUpdatedListener {
+    private val billingClient: BillingClient =
+        BillingClient
+            .newBuilder(context)
+            .setListener(this)
+            .enablePendingPurchases(
+                PendingPurchasesParams.newBuilder().enablePrepaidPlans().build(),
+            ).build()
 
     companion object {
         const val PRODUCT_ID_PRO = "pro_subscription"
@@ -25,23 +43,28 @@ class BillingManager(private val context: Context, private val onPurchaseUpdated
     }
 
     private fun startConnection() {
-        billingClient.startConnection(object : BillingClientStateListener {
-            override fun onBillingSetupFinished(billingResult: BillingResult) {
-                if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                    Log.d(TAG, "Billing setup finished successfully.")
-                    queryPurchases()
-                } else {
-                    Log.w(TAG, "Billing setup failed: ${billingResult.debugMessage}")
+        billingClient.startConnection(
+            object : BillingClientStateListener {
+                override fun onBillingSetupFinished(billingResult: BillingResult) {
+                    if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                        Log.d(TAG, "Billing setup finished successfully.")
+                        queryPurchases()
+                    } else {
+                        Log.w(TAG, "Billing setup failed: ${billingResult.debugMessage}")
+                    }
                 }
-            }
 
-            override fun onBillingServiceDisconnected() {
-                Log.w(TAG, "Billing service disconnected. Trying to reconnect...")
-            }
-        })
+                override fun onBillingServiceDisconnected() {
+                    Log.w(TAG, "Billing service disconnected. Trying to reconnect...")
+                }
+            },
+        )
     }
 
-    override fun onPurchasesUpdated(billingResult: BillingResult, purchases: List<Purchase>?) {
+    override fun onPurchasesUpdated(
+        billingResult: BillingResult,
+        purchases: List<Purchase>?,
+    ) {
         if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
             for (purchase in purchases) {
                 handlePurchase(purchase)
@@ -55,9 +78,11 @@ class BillingManager(private val context: Context, private val onPurchaseUpdated
 
     fun queryPurchases() {
         coroutineScope.launch(Dispatchers.IO) {
-            val params = QueryPurchasesParams.newBuilder()
-                .setProductType(BillingClient.ProductType.SUBS)
-                .build()
+            val params =
+                QueryPurchasesParams
+                    .newBuilder()
+                    .setProductType(BillingClient.ProductType.SUBS)
+                    .build()
 
             billingClient.queryPurchasesAsync(params) { billingResult, purchases ->
                 if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
@@ -82,9 +107,11 @@ class BillingManager(private val context: Context, private val onPurchaseUpdated
     private fun handlePurchase(purchase: Purchase) {
         if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
             if (!purchase.isAcknowledged) {
-                val acknowledgePurchaseParams = AcknowledgePurchaseParams.newBuilder()
-                    .setPurchaseToken(purchase.purchaseToken)
-                    .build()
+                val acknowledgePurchaseParams =
+                    AcknowledgePurchaseParams
+                        .newBuilder()
+                        .setPurchaseToken(purchase.purchaseToken)
+                        .build()
                 coroutineScope.launch(Dispatchers.IO) {
                     billingClient.acknowledgePurchase(acknowledgePurchaseParams) { billingResult ->
                         if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
@@ -107,32 +134,42 @@ class BillingManager(private val context: Context, private val onPurchaseUpdated
 
     fun launchBillingFlow(activity: Activity) {
         coroutineScope.launch(Dispatchers.IO) {
-            val queryProductDetailsParams = QueryProductDetailsParams.newBuilder()
-                .setProductList(
-                    listOf(
-                        QueryProductDetailsParams.Product.newBuilder()
-                            .setProductId(PRODUCT_ID_PRO)
-                            .setProductType(BillingClient.ProductType.SUBS)
+            val queryProductDetailsParams =
+                QueryProductDetailsParams
+                    .newBuilder()
+                    .setProductList(
+                        listOf(
+                            QueryProductDetailsParams.Product
+                                .newBuilder()
+                                .setProductId(PRODUCT_ID_PRO)
+                                .setProductType(BillingClient.ProductType.SUBS)
+                                .build(),
+                        ),
+                    ).build()
+
+            billingClient.queryProductDetailsAsync(queryProductDetailsParams) { billingResult, productDetailResult ->
+                if (billingResult.responseCode == BillingClient.BillingResponseCode.OK &&
+                    !productDetailResult.productDetailsList.isNullOrEmpty()
+                ) {
+                    val productDetails = productDetailResult.productDetailsList[0]
+                    val offerToken =
+                        productDetails.subscriptionOfferDetails?.get(0)?.offerToken
+                            ?: return@queryProductDetailsAsync
+
+                    val productDetailsParamsList =
+                        listOf(
+                            BillingFlowParams.ProductDetailsParams
+                                .newBuilder()
+                                .setProductDetails(productDetails)
+                                .setOfferToken(offerToken)
+                                .build(),
+                        )
+
+                    val billingFlowParams =
+                        BillingFlowParams
+                            .newBuilder()
+                            .setProductDetailsParamsList(productDetailsParamsList)
                             .build()
-                    )
-                )
-                .build()
-
-            billingClient.queryProductDetailsAsync(queryProductDetailsParams) { billingResult, productDetailsList ->
-                if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && !productDetailsList.isNullOrEmpty()) {
-                    val productDetails = productDetailsList[0]
-                    val offerToken = productDetails.subscriptionOfferDetails?.get(0)?.offerToken ?: return@queryProductDetailsAsync
-
-                    val productDetailsParamsList = listOf(
-                        BillingFlowParams.ProductDetailsParams.newBuilder()
-                            .setProductDetails(productDetails)
-                            .setOfferToken(offerToken)
-                            .build()
-                    )
-
-                    val billingFlowParams = BillingFlowParams.newBuilder()
-                        .setProductDetailsParamsList(productDetailsParamsList)
-                        .build()
 
                     coroutineScope.launch(Dispatchers.Main) {
                         billingClient.launchBillingFlow(activity, billingFlowParams)
