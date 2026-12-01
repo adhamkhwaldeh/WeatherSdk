@@ -140,6 +140,7 @@ dependencies {
 
     api(project(":CommonLibrary"))
     api(project(":WeatherSDK"))
+//    api(project(":billing-ads"))
 
     //region Testing package
 
