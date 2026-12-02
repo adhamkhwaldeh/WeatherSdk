@@ -78,4 +78,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="colorGradientStart">#666666</color>
     <color name="colorGradientEnd">#444444</color>
+
+    <color name="grayDarkTextColor">@android:color/darker_gray</color>
+
 </resources>
