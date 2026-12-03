@@ -1,4 +1,4 @@
-package com.sons.jawad.mainlibrary.Views;
+package com.sons.jawad.mainlibrary.views;
 
 import android.content.Context;
 import android.content.res.TypedArray;
