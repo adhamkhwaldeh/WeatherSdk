@@ -7,6 +7,11 @@
     <color name="colorAccent">#4CAF50</color>
     <color name="colorAlphaPrimary">#4400FF00</color>
 
+    <color name="shimmer_color">#a2878787</color>
+
+    <color name="lightgray">@android:color/darker_gray</color>
+    <color name="black">@android:color/black</color>
+
     <color name="si_default_text_color">#FF0000</color>
     <color name="si_default_text_color_selected">#FF00FF</color>
     <color name="si_default_indicator_bg">#ee9999</color>
