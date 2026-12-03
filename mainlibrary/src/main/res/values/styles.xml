@@ -68,6 +68,32 @@
         <item name="android:layout_gravity">center</item>
     </style>
 
+
+    <style name="AppTheme.TextMediumAppearance" parent="TextAppearance.AppCompat.Medium">
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:padding">@dimen/xsm_margin</item>
+        <item name="android:gravity">start|left</item>
+        <item name="android:layout_gravity">left|start</item>
+    </style>
+
+    <style name="AppTheme.TextAppearance" parent="TextAppearance.AppCompat.Small">
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:padding">@dimen/xsm_margin</item>
+        <item name="android:gravity">start|left</item>
+        <item name="android:layout_gravity">left|start</item>
+
+    </style>
+
+    <style name="AppTheme.TextAppearanceCenter" parent="TextAppearance.AppCompat.Small">
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:padding">@dimen/xsm_margin</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_gravity">center</item>
+    </style>
+
     <!-- TextView Appearance Ended-->
 
 
@@ -419,15 +445,6 @@
         <item name="android:layout_gravity">center</item>
     </style>
 
-    <style name="AppTheme.TextAppearance" parent="TextAppearance.AppCompat.Small">
-        <item name="android:textColor">@color/colorPrimary</item>
-        <item name="android:textAllCaps">false</item>
-        <item name="android:padding">@dimen/xsm_margin</item>
-        <item name="android:gravity">start|left</item>
-        <item name="android:layout_gravity">left|start</item>
-        <!--<item name="android:spacing">@dimen/spacing</item>-->
-
-    </style>
 
     <style name="AppTheme.TextAppearanceWhite" parent="AppTheme.TextAppearance">
         <item name="android:textColor">@color/white</item>
