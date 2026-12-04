@@ -20,6 +20,11 @@ import java.util.WeakHashMap
  * @property context
  * @property sdkConfig
  * @constructor Create empty Base s d k
+ * @param TError
+ * @property callbackSdk the callback sdk
+ * @property errorSdk the error sdk
+ * @property configSDK the config sdk
+ * @param sdkConfig the sdk config
  */
 abstract class BaseSDKImpl<
     TSdkStatus : CallbackListener,
@@ -52,6 +57,42 @@ abstract class BaseSDKImpl<
         }
 
     /**
+     * Returns the registered manager for [key], creating and configuring it if needed.
+     * Keep a strong reference to [key] for as long as the manager should remain registered.
+     *
+     * @param T
+     * @param key
+     * @param create
+     * @receiver
+     * @return the t
+     */
+    inline fun <reified T : BaseManager<out CallbackListener, out ErrorListener, out ManagerConfigInterface>> getOrCreateManager(
+        key: ManagerKey,
+        noinline create: () -> T,
+    ): T = getOrCreateRegisteredManager(key, create) as T
+
+    /**
+     * Returns the or create registered manager
+     *
+     * @param key
+     * @param create
+     * @receiver
+     * @return the base manager
+     */
+    @PublishedApi
+    internal fun getOrCreateRegisteredManager(
+        key: ManagerKey,
+        create: () -> BaseManager<out CallbackListener, out ErrorListener, out ManagerConfigInterface>,
+    ): BaseManager<out CallbackListener, out ErrorListener, out ManagerConfigInterface> =
+        synchronized(behaviorManagers) {
+            behaviorManagers.getOrPut(key) {
+                create().also { newManager ->
+                    if (newManager.canOverride()) newManager.updateDefaultConfig(sdkConfig)
+                }
+            }
+        }
+
+    /**
      * Generic Builder for the SDK.
      *
      * @param T The concrete builder type for chaining.
@@ -59,6 +100,8 @@ abstract class BaseSDKImpl<
      * @param TConfig The type of SDK options.
      * @param C The type of SDK being built.
      * @property context The application context.
+     * @param TError
+     * @constructor Creates a new Builder
      */
     abstract class Builder<
         T : Builder<T, TSdkStatus, TError, TConfig, C>,
@@ -78,6 +121,12 @@ abstract class BaseSDKImpl<
             return this as T
         }
 
+        /**
+         * Adds the logger
+         *
+         * @param logger
+         * @return the t
+         */
         @Suppress("UNCHECKED_CAST")
         fun addLogger(logger: Logger): T {
             customLoggers.add(logger)
