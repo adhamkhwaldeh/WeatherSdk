@@ -18,6 +18,7 @@ dependencyResolutionManagement {
 rootProject.name = "WeatherSDK"
 include ':app'
 include ':WeatherSDK'
+include ':CommonORM'
 include ':CommonLibrary'
 include ':CommonSDK'
 include ':mainlibrary'

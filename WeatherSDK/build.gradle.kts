@@ -163,12 +163,14 @@ dependencies {
 
     //endregion
 
-    api(libs.androidx.room.runtime)
-    api(libs.androidx.room.ktx)
-    api(libs.androidx.room.paging)
+    api(project(":CommonORM"))
     implementation(libs.androidx.security.crypto)
-    kapt(libs.androidx.room.compiler)
-    testImplementation(libs.androidx.room.testing)
+    kapt(project(":CommonORM")) {
+        capabilities { requireCapability("com.github.adhamkhwaldeh.WeatherSdk:CommonORM-room-compiler") }
+    }
+    testImplementation(project(":CommonORM")) {
+        capabilities { requireCapability("com.github.adhamkhwaldeh.WeatherSdk:CommonORM-room-testing") }
+    }
 
     implementation(libs.moshi)
     implementation(libs.moshi.kotlin)

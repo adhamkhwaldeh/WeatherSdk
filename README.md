@@ -4,10 +4,11 @@ A modular Android project providing a comprehensive Weather SDK and a sample app
 
 ## Project Structure
 
-The project is divided into three main modules:
+The project is divided into four main modules:
 
 - **[WeatherSDK](./WeatherSDK/README.md)**: The core library for fetching weather and forecast data.
 - **[CommonSDK](./CommonSDK/README.md)**: Foundational logic for building standardized SDKs (Lifecycle, Logging, Error handling). *Also utilized in **[UserBehaviorSDK](https://github.com/adhamkhwaldeh/UserBehaviorSDK)** and **[liveTrackingSdk](https://github.com/adhamkhwaldeh/liveTrackingSdk)**.*
+- **[CommonORM](./CommonORM/README.md)**: Shared Room DAO operations and dependency versions for Android libraries and apps.
 - **[CommonLibrary](./CommonLibrary/README.md)**: Shared UI components, base classes, and state management (`BaseState`). *Also utilized in **[liveTrackingSdk](https://github.com/adhamkhwaldeh/liveTrackingSdk)**.*
 
 ---
