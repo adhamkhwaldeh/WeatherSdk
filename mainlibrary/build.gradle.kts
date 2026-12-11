@@ -57,7 +57,7 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.appcompat)
+    api(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.recyclerview)
 //    implementation "androidx.legacy:legacy-support-v4:${LEGACY_SUPPORT_VERSION}"
