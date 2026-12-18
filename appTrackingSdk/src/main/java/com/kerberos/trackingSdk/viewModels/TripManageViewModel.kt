@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -28,8 +30,9 @@ class TripManageViewModel(
 //    private val context: Context
 ) : ViewModel() {
 
-    val activeTrip: StateFlow<TripModel?> = currentTripUseCase(null)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+    val activeTrip: StateFlow<TripModel?> = flow {
+        emitAll(currentTripUseCase(null))
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     private val _insertResult = MutableSharedFlow<BaseState<Unit>>()
     val insertResult: SharedFlow<BaseState<Unit>> = _insertResult
