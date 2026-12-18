@@ -136,8 +136,6 @@ dependencies {
     testImplementation(libs.hamcrest.all)
     testImplementation(libs.mockito.core)
 
-    implementation(libs.mockk.mockk.android)
-
     testImplementation(libs.mockk)
     androidTestImplementation(libs.mockk.mockk.android)
 
