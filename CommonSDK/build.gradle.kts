@@ -1,18 +1,22 @@
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.dokka)
     id("maven-publish")
 }
 
 android {
     namespace = "com.github.adhamkhwaldeh.commonsdk"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk =
+        libs.versions.compileSdk
+            .get()
+            .toInt()
+    buildToolsVersion = libs.versions.buildTools.get()
 
     defaultConfig {
-        minSdk = 24
+        minSdk =
+            libs.versions.minSdk
+                .get()
+                .toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -78,16 +82,5 @@ afterEvaluate {
 }
 
 dokka {
-    moduleName.set("CommonLibrary")
-    dokkaPublications.html {
-        outputDirectory.set(layout.buildDirectory.dir("dokkaDir"))
-    }
-
-    dokkaSourceSets.main {
-        sourceRoots.from("src/main/java")
-        skipEmptyPackages.set(true)
-        reportUndocumented.set(true)
-        skipDeprecated.set(true)
-        jdkVersion.set(17)
-    }
+    moduleName.set("CommonSDK")
 }

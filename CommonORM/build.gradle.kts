@@ -2,7 +2,6 @@ import org.gradle.api.component.AdhocComponentWithVariants
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     id("maven-publish")
 }
 
@@ -11,10 +10,17 @@ version = "1.0.0"
 
 android {
     namespace = "com.github.adhamkhwaldeh.commonorm"
-    compileSdk = 36
+    compileSdk =
+        libs.versions.compileSdk
+            .get()
+            .toInt()
+    buildToolsVersion = libs.versions.buildTools.get()
 
     defaultConfig {
-        minSdk = 23
+        minSdk =
+            libs.versions.minSdk
+                .get()
+                .toInt()
     }
 
     compileOptions {

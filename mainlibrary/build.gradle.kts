@@ -1,18 +1,25 @@
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.dokka)
     id("kotlin-parcelize")
-    id("kotlin-kapt")
+    alias(libs.plugins.legacy.kapt)
     id("maven-publish")
 }
 
 android {
     namespace = "com.sons.jawad.mainlibrary"
-    compileSdk = 36
+    compileSdk =
+        libs.versions.compileSdk
+            .get()
+            .toInt()
+    buildToolsVersion = libs.versions.buildTools.get()
 
     defaultConfig {
-        minSdk = 24
+        minSdk =
+            libs.versions.minSdk
+                .get()
+                .toInt()
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -26,7 +33,7 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(
-                getDefaultProguardFile("proguard-android.txt"),
+                getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
         }
@@ -87,15 +94,4 @@ afterEvaluate {
 
 dokka {
     moduleName.set("mainlibrary")
-    dokkaPublications.html {
-        outputDirectory.set(layout.buildDirectory.dir("dokkaDir"))
-    }
-
-    dokkaSourceSets.main {
-        sourceRoots.from("src/main/java")
-        skipEmptyPackages.set(true)
-        reportUndocumented.set(true)
-        skipDeprecated.set(true)
-        jdkVersion.set(17)
-    }
 }

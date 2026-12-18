@@ -1,18 +1,24 @@
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.dokka)
-    id("kotlin-kapt")
+    alias(libs.plugins.legacy.kapt)
     id("maven-publish")
 }
 
 android {
     namespace = "com.adham.weatherSdk"
-    compileSdk = 36
+    compileSdk =
+        libs.versions.compileSdk
+            .get()
+            .toInt()
+    buildToolsVersion = libs.versions.buildTools.get()
 
     defaultConfig {
-        minSdk = 26
+        minSdk =
+            libs.versions.minSdk
+                .get()
+                .toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -64,16 +70,6 @@ android {
         compose = true
         buildConfig = true
     }
-//    packaging {
-//        resources {
-//            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-//            excludes += "META-INF/NOTICE.md"
-//            excludes += "META-INF/LICENSE.md"
-//            excludes += "META-INF/LICENSE-notice.md"
-//            excludes += "mockito-extensions/org.mockito.plugins.MemberAccessor"
-//            excludes += "mockito-extensions/org.mockito.plugins.MockMaker"
-//        }
-//    }
 }
 
 dependencies {
@@ -100,12 +96,11 @@ dependencies {
     implementation(libs.androidx.security.crypto)
 
     //region Retrofit
-    // Moshi
     implementation(libs.moshi.kotlin)
 
     implementation(libs.retrofit)
     implementation(libs.converter.moshi)
-    implementation(libs.logging.interceptor) //
+    implementation(libs.logging.interceptor)
     //endregion
 
     //region Testing package
@@ -153,14 +148,11 @@ dependencies {
     runtimeOnly(libs.kotlinpoet)
     androidTestImplementation(libs.androidx.compose.ui.ui.test.junit4)
 
-    // archunit
     testImplementation(libs.archunit)
     testImplementation(libs.archunit.junit4)
     testImplementation(libs.archunit.junit5)
 
-    // konsist
     testImplementation(libs.konsist)
-
     //endregion
 
     api(project(":CommonORM"))
@@ -174,7 +166,6 @@ dependencies {
 
     implementation(libs.moshi)
     implementation(libs.moshi.kotlin)
-//    kapt(libs.moshi.kotlin.codegen)
 
     implementation(libs.places)
 
@@ -200,29 +191,4 @@ subprojects {
 
 dokka {
     moduleName.set("WeatherSDK")
-    dokkaPublications.html {
-        outputDirectory.set(layout.buildDirectory.dir("dokkaDir"))
-    }
-
-    dokkaSourceSets.main {
-        // Only set the actual Kotlin/Java dirs once
-        sourceRoots.from("src/main/java")
-//    dokkaSourceSets.named("main") {
-        includes.from("README.md")
-        skipEmptyPackages.set(true)
-//        includeNonPublic.set(false)
-//        includes.from("IntegrationGuide.md")
-        sourceLink {
-//            localDirectory.set(file("src/main/java"))
-            remoteUrl("https://github.com/adhamkhwaldeh/WeatherSdk/tree/main/app/src/main/java")
-            remoteLineSuffix.set("#L")
-        }
-
-        reportUndocumented.set(true) // Warn about undocumented public APIs
-        skipDeprecated.set(true) // Exclude deprecated elements
-        suppress.set(false) // Include suppressed elements
-        sourceRoots.from(file("src/main/java"))
-        sourceRoots.from("src/main/java")
-        jdkVersion.set(17)
-    }
 }

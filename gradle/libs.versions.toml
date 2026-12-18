@@ -1,6 +1,10 @@
 [versions]
 adaptiveNavigation = "1.2.0"
-agp = "8.13.2"
+agp = "9.5.3"
+compileSdk = "36"
+minSdk = "24"
+targetSdk = "36"
+buildTools = "36.1.0"
 androidDocumentationPlugin = "2.1.0"
 androidxUiTestJunit4 = "1.10.2"
 archunit = "1.4.1"
@@ -194,6 +198,7 @@ ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 [plugins]
 android-test = { id = "com.android.test", version.ref = "agp" }
 android-application = { id = "com.android.application", version.ref = "agp" }
+legacy-kapt = { id = "com.android.legacy-kapt", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
