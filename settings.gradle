@@ -17,12 +17,15 @@ dependencyResolutionManagement {
 }
 rootProject.name = "WeatherSDK"
 include ':app'
+include ':appTrackingSdk'
 include ':WeatherSDK'
 include ':CommonORM'
 include ':CommonLibrary'
 include ':CommonSDK'
 include ':mainlibrary'
 include ':billing-ads'
+include ':liveTrackingSdk'
 
 include ':benchmark-macro'
 include ':benchmark-micro'
+
