@@ -2,7 +2,6 @@ package com.aljawad.sons.billingads
 
 import android.app.Activity
 import android.content.Context
-import com.aljawad.sons.billingads.AddsHelper
 
 object AdRequestManager {
     private const val FIVE_MINUTES_IN_MS = 5 * 60 * 1000L
@@ -14,7 +13,7 @@ object AdRequestManager {
     fun requestAdds(
         activity: Activity,
         adsUnitId: String,
-        minIntervalMs: Long = FIVE_MINUTES_IN_MS
+        minIntervalMs: Long = FIVE_MINUTES_IN_MS,
     ) {
         val prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val lastTimeInPrefs = prefs.getLong(KEY_LAST_AD_REQUEST_TIME, 0L)
