@@ -104,17 +104,20 @@ class Pod {
         handler = new Handler();
         podCirclePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         podCirclePaint.setColor(podColor);
-        podCirclePaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+//        podCirclePaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+        podCirclePaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.TRANSPARENT);
         podCirclePaint.setStyle(Paint.Style.FILL_AND_STROKE);
 
         selectedPodPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         selectedPodPaint.setColor(selectedPodColor);
-        selectedPodPaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+//        selectedPodPaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+        selectedPodPaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.TRANSPARENT);
         selectedPodPaint.setStyle(Paint.Style.FILL_AND_STROKE);
 
         Paint mainSliderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         mainSliderPaint.setColor(mainSliderColor);
-        mainSliderPaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+//        mainSliderPaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+        mainSliderPaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.TRANSPARENT);
         mainSliderPaint.setStyle(Paint.Style.FILL_AND_STROKE);
 
         selectedPodTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);

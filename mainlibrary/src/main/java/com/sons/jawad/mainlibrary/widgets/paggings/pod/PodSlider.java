@@ -178,17 +178,20 @@ public class PodSlider extends View {
 
         mainPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         mainPaint.setColor(mainSliderColor);
-        mainPaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+//        mainPaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+        mainPaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.TRANSPARENT);
         mainPaint.setStyle(Paint.Style.FILL_AND_STROKE);
 
         mediumCirclePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         mediumCirclePaint.setColor(mediumCircleColor);
-        mediumCirclePaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+//        mediumCirclePaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+        mediumCirclePaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.TRANSPARENT);
         mediumCirclePaint.setStyle(Paint.Style.FILL_AND_STROKE);
 
         largeCirclePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         largeCirclePaint.setColor(largeCircleColor);
-        largeCirclePaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+//        largeCirclePaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.BLACK);
+        largeCirclePaint.setShadowLayer(5.5f, 6.0f, 6.0f, Color.TRANSPARENT);
         largeCirclePaint.setStyle(Paint.Style.FILL_AND_STROKE);
 
         setNumberOfPods(numberOfPods);
